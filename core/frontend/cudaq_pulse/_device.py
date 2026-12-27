@@ -1826,6 +1826,15 @@ def quantum_system(
                     raise InvalidTypeError(
                         f"qudits[{key!r}] must be a PhysicalQudit, got {type(qudit).__name__}"
                     )
+            for arg, value, kind in (
+                ("couplings", couplings, "couplings"),
+                ("residual_zz", residual_zz, "residual ZZ entries"),
+            ):
+                if not isinstance(value, Sequence) or isinstance(value, (str, bytes)):
+                    raise InvalidTypeError(
+                        f"pulse.quantum_system's {arg} must be a list of {kind}, "
+                        f"got {type(value).__name__}"
+                    )
             described: _Description = _Description(
                 name=name,
                 qudits=qudits,
